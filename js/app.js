@@ -204,42 +204,69 @@ function regForm(linked){
 
 
 /* ---------- LANDING ---------- */
-function siteHead(){return `<header class="sh"><div class="sin"><a href="#inicio" class="appmark" style="color:inherit;text-decoration:none"><i>Logo</i>Nombre de la app</a>
- <nav aria-label="Secciones"><button data-goto="como">Cómo funciona</button><button data-goto="psi">Para psicólogos</button><button data-goto="pac">Para pacientes</button><button data-goto="marca">Tu marca</button></nav>
- <div class="acts"><a href="#login" class="btn q" data-at="in">Entrar</a><a href="#login" class="btn p" data-at="up" data-role="psy">Crear cuenta</a></div></div></header>`}
-function vInicio(){
+const PEX=[['7579312','Un psicólogo conversa con su paciente en el consultorio'],['3958422','Una terapeuta toma notas durante la sesión'],['33359322','Una mujer escribe en su cuaderno sentada en casa']];
+function pexImg(n,w,h,cls,lazy){const [id,alt]=PEX[n];const u=x=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${x}`;
+ return `<figure class="hw-ph ${cls||''}"><img src="${u(1200)}" srcset="${u(640)} 640w, ${u(1200)} 1200w, ${u(1800)} 1800w" sizes="(max-width:900px) 100vw, 50vw" width="${w}" height="${h}" alt="${alt}" ${lazy?'loading="lazy"':'fetchpriority="high"'} decoding="async" onerror="this.parentNode.classList.add('off')"></figure>`}
+function siteHead(){return `<header class="hw-top"><div class="hw-in"><a href="#inicio" class="appmark"><i>Logo</i>Nombre de la app</a>
+ <nav aria-label="Secciones"><button data-goto="como">Cómo funciona</button><button data-goto="psi">La ficha</button><button data-goto="pac">El portal</button><button data-goto="marca">Tu marca</button></nav>
+ <div class="acts"><a href="#login" class="hw-btn q" data-at="in">Entrar</a><a href="#login" class="hw-btn p" data-at="up" data-role="psy">Crear cuenta</a></div></div></header>`}
+function homeShot(){
  const m=mood('a0');const avg=DN.map((_,di)=>m.reduce((a,r)=>a+r[di],0)/m.length);const lo=avg.indexOf(Math.min(...avg));
- const hm=`<div class="mhm" aria-hidden="true"><span></span>${DN.map((d,i)=>`<span class="${i===lo?'lo':''}">${d}</span>`).join('')}${m.slice(0,6).map((row,hi)=>`<span>${HRS[hi].replace(':00','')}</span>`+row.map(v=>`<i style="background:${shade(v)}"></i>`).join('')).join('')}</div>`;
+ const hm=`<div class="hs-hm"><span></span>${DN.map((d,i)=>`<span class="${i===lo?'lo':''}">${d}</span>`).join('')}${m.map((row,hi)=>`<span>${HRS[hi]}</span>`+row.map(v=>`<i style="background:${shade(v)}"></i>`).join('')).join('')}</div>`;
+ const tree=(g,n,items)=>`<p class="hs-g">${g}<span>${n}</span></p><ul>${items.map(([t,on,nw])=>`<li class="${on?'on':''}"><i></i>${t}${nw?'<b>Nuevo</b>':''}</li>`).join('')}</ul>`;
+ return `<div class="hs" role="img" aria-label="Captura del sistema: ficha de un paciente con las terapias a la izquierda y su mapa de ánimo de la semana">
+ <div class="hs-rail"><span class="hs-logo">Logo</span>${['users','clip','doc','brush'].map((i,k)=>`<span class="${k===0?'on':''}">${ic(i)}</span>`).join('')}</div>
+ <div class="hs-pn"><div class="hs-who"><span>P</span><div><b>Prueba</b><small>30 años</small></div></div>
+ <p class="hs-res">Resumen</p>
+ ${tree('Activación Conductual','2 de 4',[['Monitoreo diario',1,1],['Identificación',1],['Jerarquía',0],['Programación',0]])}
+ ${tree('Defusión Cognitiva','1 de 2',[['Registro de pensamientos',1],['Diálogo con mi mente',0]])}
+ ${tree('Exposición','0 de 2',[['Jerarquía de temores',0],['Gráfica de exposición',0]])}</div>
+ <div class="hs-main"><p class="hs-cr">Pacientes / Prueba / Resumen</p><p class="hs-k">Semana 3, del 21 al 27 de diciembre</p><p class="hs-h">El ánimo baja los domingos</p>
+ <div class="hs-grid"><div class="hs-card">${hm}</div><div class="hs-nums"><p><b>6,6</b>disfrute</p><p><b>6,4</b>importancia</p><p><b>${n1(Math.round(avg.reduce((a,b)=>a+b,0)/7*10)/10)}</b>ánimo</p></div></div></div></div>`;
+}
+function vInicio(){
  const ba=S.brand.a,bb=S.brand.b;
- return `<div class="site">${siteHead()}<main id="main">
- <div class="sin"><section class="lhero"><div><h1>Lo que pasa entre una sesión y la otra</h1>
- <p class="lead">Asigna tareas de Activación Conductual, Defusión Cognitiva y Exposición, envía pruebas psicométricas y lee lo que tus pacientes registran cada día. Todo con tu nombre y tu marca.</p>
- <div class="row"><a href="#login" class="btn p" data-at="up" data-role="psy">Crear mi espacio de psicólogo</a><a href="#login" class="btn" data-at="up" data-role="pat">Tengo un código de mi psicólogo</a></div>
- <p class="alt">¿Ya tienes cuenta? <a href="#login" data-at="in">Entra aquí</a></p></div>
- <div class="mock" role="img" aria-label="Vista de la ficha de un paciente con su mapa de ánimo de la semana"><div class="mbar"><b>Ficha de Prueba</b><span>Resumen de la semana</span></div>
- <div class="mgrid"><div class="mside"><span class="on">${ic('grid')}Resumen</span><span>${ic('sun')}Activación</span><span>${ic('bubble')}Defusión</span><span>${ic('thermo')}Exposición</span><span>${ic('note')}Notas</span><span>${ic('clip')}Pruebas</span></div>
- <div class="mmain"><div class="kick">${ic('cal','s')}Semana 3</div><h3>El ánimo baja los domingos</h3>${hm}</div></div></div></section>
- <div class="facts2"><p>${ic('sun')}<span>Tareas por terapia, que el paciente llena desde su portal</span></p><p>${ic('clip')}<span>DASS-21, AAQ-II y SOGS Colombia con fecha de habilitación</span></p><p>${ic('pen')}<span>Consentimiento informado con tu firma y sello</span></p><p>${ic('lock')}<span>Cada paciente queda vinculado solo a ti</span></p></div></div>
- <section class="lsec" id="como"><div class="sin"><h2>Cómo funciona</h2><p class="lead">Tú creas tu espacio y tus pacientes se unen con tu código. Nadie ve el proceso de nadie más.</p>
- <ol class="steps"><li><h3>Creas tu espacio</h3><p>Escribes tu nombre y tu profesión, subes tu logo y eliges el color de tu marca.</p></li>
- <li><h3>Compartes tu código</h3><p>Cada psicólogo tiene un código propio. Se lo pasas a tu paciente por el medio que uses.</p><span class="codechip">Código <b>${esc(ba.code)}</b></span></li>
- <li><h3>Tu paciente trabaja entre sesiones</h3><p>Se registra con el código, ve solo lo que le habilitas y te envía sus registros. Lo enviado queda bloqueado.</p></li></ol></div></section>
- <section class="lsec tint" id="psi"><div class="sin lsplit"><div><h2>Para psicólogos: una ficha que se lee de un vistazo</h2><p class="lead">La ficha se organiza por terapia. Asignas o quitas tareas con un interruptor y ves los promedios sin tener que armar gráficas.</p>
- <ul class="flist"><li>${ic('sun')}<b>Activación Conductual</b><span>Monitoreo diario, identificación, jerarquía y programación de actividades.</span></li>
- <li>${ic('bubble')}<b>Defusión Cognitiva</b><span>Registro de pensamientos y diálogo con mi mente.</span></li>
- <li>${ic('thermo')}<b>Exposición</b><span>Jerarquía de temores con escala USA de 0 a 100 y su gráfica.</span></li>
- <li>${ic('note')}<b>Notas, pruebas y documentos</b><span>Notas privadas, pruebas con puntaje y consentimientos con firma.</span></li></ul></div>
- <div class="mock" aria-hidden="true"><div class="mbar"><b>Jerarquía de temores</b><span>Exposición</span></div><div class="mmain">${[['Hablar en una reunión de trabajo',85],['Llamar a un desconocido',60],['Pedir un favor a un vecino',40],['Saludar en el ascensor',20]].map(([t,v])=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px"><span>${t}<span style="display:block;height:6px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--brand) ${v}%,var(--sf2) ${v}%)"></span></span><b style="font-family:var(--disp);font-size:20px;text-align:right;font-variant-numeric:tabular-nums">${v}</b></div>`).join('')}</div></div></div></section>
- <section class="lsec" id="pac"><div class="sin lsplit rev"><div><h2>Para pacientes: solo lo que toca esta semana</h2><p class="lead">El paciente entra con su cuenta y ve sus tareas, sus pruebas y sus documentos. Puede guardar borrador y seguir luego.</p>
- <ul class="flist"><li>${ic('check')}<b>Tareas claras</b><span>Cada tarea le dice qué anotar y cómo. Cuando la envía, ya no se puede cambiar.</span></li>
- <li>${ic('clip')}<b>Pruebas con fecha</b><span>Le aparecen desde el día que elijas y hasta cuando venzan.</span></li>
- <li>${ic('pen')}<b>Documentos para firmar</b><span>Lee el consentimiento con calma y lo firma desde su portal.</span></li></ul></div>
- <div class="mock" aria-hidden="true" style="--brand:${ba.color}"><div class="mband"><span style="font-size:13px;opacity:.9">${esc(ba.name)}</span><b>Hola, Prueba</b><div class="pprog"><span class="bar"><i style="width:25%"></i></span><span>1 de 4 tareas enviadas</span></div></div>
- <div class="mtasks">${[['sun','Monitoreo diario','Por hacer'],['cal','Programación de actividades','Por hacer'],['bubble','Registro de pensamientos','Enviada']].map(([i,t,st])=>`<div><span class="ti">${ic(i)}</span><span>${t}</span><span class="tag ${st==='Enviada'?'ok':'b'}">${st}</span></div>`).join('')}</div></div></div></section>
- <section class="lsec tint" id="marca"><div class="sin"><h2>Tu marca, no la nuestra</h2><p class="lead">Cada psicólogo configura su nombre, su profesión, su logo y su color. Así lo ven sus pacientes en su portal. Estos son dos ejemplos.</p>
- <div class="brands">${[ba,bb].map(b=>`<div><div class="bt" style="background:${b.color}"><span class="mark">${esc(ini(b.name))}</span><div><b>${esc(b.name)}</b><span>${esc(b.prof)}</span></div></div><div class="bb"><span>Código para sus pacientes</span><b>${esc(b.code)}</b></div></div>`).join('')}</div></div></section>
- <section class="lsec"><div class="sin"><div class="lcta"><div><h2>Empieza con tu espacio</h2><p>Crea tu cuenta, configura tu marca y comparte tu código con tu primer paciente.</p></div><div class="row"><a href="#login" class="btn" data-at="up" data-role="psy">Crear mi espacio</a><a href="#login" class="btn o" data-at="in">Ya tengo cuenta</a></div></div></div></section>
- </main><footer class="sf"><div class="sin"><span class="appmark"><i>Logo</i>Nombre de la app</span><span>Prototipo. Todos los nombres y datos son de ejemplo.</span></div></footer></div>`;
+ return `<div class="hw">${siteHead()}<main id="main">
+ <section class="hw-hero"><div class="hw-in">
+  <h1>Lo que pasa entre una sesión y la otra</h1>
+  <div class="hw-intro"><p>Le asignas tareas a tu paciente, las llena en casa y llegas a la siguiente sesión sabiendo cómo le fue. Con tu nombre y tu logo.</p>
+  <div class="hw-row"><a href="#login" class="hw-btn p" data-at="up" data-role="psy">Crear mi espacio de psicólogo</a><a href="#login" class="hw-btn" data-at="up" data-role="pat">Tengo un código</a></div>
+  <p class="hw-alt">¿Ya tienes cuenta? <a href="#login" data-at="in">Entra aquí</a></p></div></div>
+  <div class="hw-shot">${homeShot()}</div></section>
+
+ <section class="hw-sec hw-como" id="como"><div class="hw-in">
+  ${pexImg(0,1200,1500,'tall',1)}
+  <div><h2>Tu paciente se une con tu código y no ve a nadie más</h2>
+  <ol class="hw-steps"><li><span>1</span><div><h3>Creas tu espacio</h3><p>Escribes tu nombre y tu profesión, subes tu logo y eliges tu color.</p></div></li>
+  <li><span>2</span><div><h3>Le pasas tu código</h3><p>Por WhatsApp, en la sesión o por correo. Cada psicólogo tiene uno propio.</p><p class="hw-code">Tu código se ve así: <b>${esc(ba.code)}</b></p></div></li>
+  <li><span>3</span><div><h3>Trabaja entre sesiones</h3><p>Ve solo las tareas que le habilitas, te las envía y lo enviado queda bloqueado.</p></div></li></ol></div></div></section>
+
+ <section class="hw-sec hw-psi" id="psi"><div class="hw-in">
+  <div class="hw-txt"><h2>Una ficha ordenada por terapia, no una página eterna</h2>
+  <p>Cada terapia trae sus tareas. Las prendes o apagas con un interruptor y los promedios salen solos.</p>
+  <dl class="hw-dl"><div><dt>Activación Conductual</dt><dd>Monitoreo diario, identificación, jerarquía y programación de actividades</dd></div>
+  <div><dt>Defusión Cognitiva</dt><dd>Registro de pensamientos y diálogo con mi mente</dd></div>
+  <div><dt>Exposición</dt><dd>Jerarquía de temores con escala USA de 0 a 100 y su gráfica</dd></div>
+  <div><dt>Seguimiento</dt><dd>Notas privadas, DASS-21, AAQ-II, SOGS Colombia y consentimientos con tu firma</dd></div></dl></div>
+  <div class="hw-art">${pexImg(1,1200,800,'wide',1)}
+  <div class="hw-jer" aria-hidden="true"><p class="t">Jerarquía de temores</p>${[['Hablar en una reunión',85],['Llamar a un desconocido',60],['Pedir un favor',40],['Saludar en el ascensor',20]].map(([t,v])=>`<div><span>${t}<i style="--v:${v}%"></i></span><b>${v}</b></div>`).join('')}</div></div></div></section>
+
+ <section class="hw-sec hw-pac" id="pac"><div class="hw-in">
+  <div class="hw-art">${pexImg(2,1200,1400,'tall',1)}
+  <div class="hw-portal" aria-hidden="true" style="--brand:${ba.color}"><div class="pt"><small>${esc(ba.name)}</small><b>Hola, Prueba</b><span>1 de 4 tareas enviadas</span></div>
+  ${[['Monitoreo diario','Para hoy'],['Programación de actividades','Por hacer'],['Registro de pensamientos','Enviada']].map(([t,st])=>`<p><span>${t}</span><em class="${st==='Enviada'?'ok':''}">${st}</em></p>`).join('')}</div></div>
+  <div class="hw-txt"><h2>Tu paciente ve solo lo que toca esta semana</h2>
+  <p>Entra con su cuenta desde el celular. Ve sus tareas, las pruebas que le habilitaste y los documentos por firmar. Puede guardar un borrador y seguir después.</p>
+  <ul class="hw-ul"><li>Cada tarea le explica qué anotar</li><li>Las pruebas le aparecen el día que elijas y vencen solas</li><li>Lee el consentimiento con calma y lo firma ahí mismo</li></ul></div></div></section>
+
+ <section class="hw-sec hw-marca" id="marca"><div class="hw-in">
+  <div class="hw-txt"><h2>Tus pacientes ven tu marca, no la nuestra</h2><p>Nombre, profesión, logo y color los pones tú. Así se ve el portal de dos psicólogos de ejemplo.</p></div>
+  <div class="hw-brands">${[ba,bb].map(b=>`<div style="--c:${b.color}"><div class="bt"><span class="mark">${esc(ini(b.name))}</span><div><b>${esc(b.name)}</b><span>${esc(b.prof)}</span></div></div><p>Código para sus pacientes <b>${esc(b.code)}</b></p></div>`).join('')}</div></div></section>
+
+ <section class="hw-cta"><div class="hw-in"><h2>Arma tu espacio y comparte tu código con tu primer paciente</h2>
+  <div class="hw-row"><a href="#login" class="hw-btn w" data-at="up" data-role="psy">Crear mi espacio</a><a href="#login" class="hw-btn o" data-at="in">Ya tengo cuenta</a></div></div></section>
+ </main><footer class="hw-foot"><div class="hw-in"><span class="appmark"><i>Logo</i>Nombre de la app</span><span>Prototipo. Todos los nombres y datos son de ejemplo.</span>
+ <span>Fotos de Pexels: ${PEX.map(([id],i)=>`<a href="https://www.pexels.com/photo/${id}/">${i+1}</a>`).join(', ')}</span></div></footer></div>`;
 }
 /* ---------- PACIENTES ---------- */
 function vPacientes(){

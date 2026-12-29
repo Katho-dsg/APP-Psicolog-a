@@ -13,10 +13,20 @@ Prototipo web de una plataforma para psicólogos: una página de inicio que expl
 
 ## Diseño
 
-- Página de inicio blanca y limpia, con secciones en degradado azul.
-- Sistema en tres capas: riel de íconos a la izquierda, panel lateral azul marino con las secciones (en la ficha, las terapias con sus tareas) y el contenido claro con tarjetas redondeadas.
+- Tipografía: Instrument Sans (Google Fonts) en todo el sitio y el sistema.
+- Página de inicio blanca, con un solo azul fuerte (#2c5cc5), una captura grande del sistema arriba y fotos de stock de prueba.
+- Sistema en tres capas: riel de íconos a la izquierda, panel lateral azul marino con las secciones (en la ficha, las terapias con sus tareas) y el contenido sobre fondo blanco. Siempre en modo claro, aunque el computador esté en modo oscuro.
 - En celular, el menú es una barra inferior flotante con un botón central para registrar pacientes.
-- Las fotos de la página de inicio están pendientes.
+
+## Fotos
+
+Fotos de stock de [Pexels](https://www.pexels.com/license/), de uso libre, mientras llegan las fotos propias. Se cargan desde Pexels por enlace:
+
+- [Sesión de psicoterapia](https://www.pexels.com/photo/man-in-a-psychotherapy-session-with-a-psychologist-7579312/)
+- [Terapeuta tomando notas](https://www.pexels.com/photo/therapist-taking-notes-3958422/)
+- [Mujer escribiendo en su cuaderno](https://www.pexels.com/photo/woman-journaling-in-a-cozy-chair-at-home-33359322/)
+
+Si una foto no carga, su espacio muestra "Foto pendiente".
 
 ## Cuentas de ejemplo
 

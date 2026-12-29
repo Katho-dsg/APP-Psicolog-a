@@ -228,7 +228,7 @@ function vInicio(){
  const ba=S.brand.a,bb=S.brand.b;
  return `<div class="hw">${siteHead()}<main id="main">
  <section class="hw-hero"><div class="hw-in">
-  <div class="hw-intro"><h1>Lo que pasa entre una sesión y la otra</h1><p>Le asignas tareas a tu paciente, las llena en casa y llegas a la siguiente sesión sabiendo cómo le fue. Con tu nombre y tu logo.</p>
+  <div class="hw-intro"><h1>Lo que pasa entre sesiones</h1><p>Le asignas tareas a tu paciente, las llena en casa y llegas a la siguiente sesión sabiendo cómo le fue. Con tu nombre y tu logo.</p>
   <div class="hw-row"><a href="#login" class="hw-btn p" data-at="up" data-role="psy">Crear mi espacio de psicólogo</a><a href="#login" class="hw-btn" data-at="up" data-role="pat">Tengo un código</a></div>
   <p class="hw-alt">¿Ya tienes cuenta? <a href="#login" data-at="in">Entra aquí</a></p></div>
   <div class="hw-shot">${homeShot()}</div></div></section>

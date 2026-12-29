@@ -976,3 +976,6 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .main .wrap{padding-left:0;padding-right:0}
 @media(max-width:640px){.hw-shot{padding:16px 0 16px 16px;border-radius:20px}}
 @media(min-width:1181px){.main{padding:14px clamp(24px,3vw,48px) 0}}
+/* portada: título en máximo dos líneas */
+.hw-hero .hw-in{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.hw-hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.1;max-width:none}

@@ -166,7 +166,7 @@ function crumbs(){const v=S.view;const N={pacientes:'Pacientes',pruebas:'Pruebas
 function vLogin(){
  const b=B();const reg=S.authTab==='up';
  const linked=Object.entries(S.brand).find(([k,v])=>v.code.toUpperCase()===S.regCode.trim().toUpperCase());
- return `<div class="authtop"><a href="#inicio" class="appmark" style="color:inherit;text-decoration:none"><i>Logo</i>Nombre de la app</a><a href="#inicio" class="btn q">${ic('back','s')}Volver al inicio</a></div><div class="auth" id="main"><section class="art"><div class="appmark"><i>Logo</i>Nombre de la app</div>
+ return `<div class="authtop"><a href="#inicio" class="appmark" style="color:inherit;text-decoration:none"><i>Logo</i>Nombre de la app</a><a href="#inicio" class="btn q">${ic('back','s')}Volver al inicio</a></div><div class="auth" id="main"><section class="art">
  <div><h1>Tu consulta y el proceso de tus pacientes, en un solo lugar</h1><p style="margin-top:14px">Cada psicólogo tiene su propio espacio con su marca. Sus pacientes entran con su cuenta y solo ven lo que su psicólogo les habilita.</p></div>
  <div><div class="artmap" aria-hidden="true">${mood('arte').flat().slice(0,42).map(v=>`<i style="opacity:${(.12+v*.095).toFixed(2)}"></i>`).join('')}</div><p class="artcap">Así se ve una semana de ánimo de un paciente, hora a hora</p></div>
  <div class="codechip">Cada psicólogo tiene su código, por ejemplo <b>${esc(S.brand.a.code)}</b></div></section>

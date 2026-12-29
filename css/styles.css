@@ -967,3 +967,12 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
  .hw-como::after,.hw-pac::after{background:linear-gradient(180deg,rgb(37 84 190/.92) 0%,rgb(47 99 201/.9) 100%)}
  .hw-psi::after{background:linear-gradient(180deg,rgb(11 95 107/.93) 0%,rgb(14 116 144/.9) 100%)}
 }
+/* ===== v9: área de protección de 1140px ===== */
+.hw{--pad:clamp(20px,5vw,56px);--area:1140px}
+.hw-in{max-width:none;width:min(var(--area),calc(100% - 2 * var(--pad)));padding:0;margin:0 auto}
+.hw-shot{margin-right:0;border-radius:28px;padding:28px 0 28px 28px}
+.hs{border-radius:20px 0 0 20px}
+.main .wrap,.main .crumbs{max-width:1140px;margin-left:auto;margin-right:auto}
+.main .wrap{padding-left:0;padding-right:0}
+@media(max-width:640px){.hw-shot{padding:16px 0 16px 16px;border-radius:20px}}
+@media(min-width:1181px){.main{padding:14px clamp(24px,3vw,48px) 0}}

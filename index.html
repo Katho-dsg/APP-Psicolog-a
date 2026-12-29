@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111614">
+<title>Prototipo sistema para psicólogos</title>
+<meta name="claude:search" content="Prototipo web de una plataforma para psicólogos, con nombre de producto pendiente. Tiene una página de inicio que explica el sistema y, detrás, el sistema con inicio de sesión y registro: el psicólogo crea su espacio con su marca y un código, y el paciente se une con ese código. Incluye directorio de pacientes, ficha por terapias con mapa de ánimo semanal, pruebas psicométricas, documentos con firma y portal del paciente. Los datos son de ejemplo y se guardan en el navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/tablas.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#app" data-skip>Saltar al contenido</a>
+<details class="demo" aria-label="Controles del prototipo">
+  <summary><i aria-hidden="true"></i>Controles del prototipo</summary>
+  <div class="dbody">
+    <p>No es parte de la app. Sirve para saltar entre cuentas de ejemplo.</p>
+    <label for="dpsy" style="margin:0;font-weight:600;font-size:14px">Profesional de ejemplo</label>
+    <select id="dpsy"></select>
+    <div class="seg" role="group" aria-label="Entrar como">
+      <button id="vpsy" type="button">Psicólogo</button>
+      <button id="vpat" type="button">Paciente Prueba</button>
+    </div>
+    <div class="dlinks"><a href="#inicio">Página de inicio</a><button type="button" data-reset>Reiniciar datos de ejemplo</button></div>
+  </div>
+</details>
+<div id="app" tabindex="-1"><p style="padding:24px">Cargando el prototipo…</p></div>
+<script src="js/app.js"></script>
+</body>
+</html>

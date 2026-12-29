@@ -937,3 +937,33 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 }
 @media(max-width:640px){.hw-psi .hw-jer,.hw-pac .hw-portal{margin-top:0}}
 .hw-pho .hw-ph.bg{max-width:none;width:auto;height:auto}
+/* ===== v8: teoría del color: azul más claro, acento coral para la acción, verde azulado de apoyo ===== */
+:root{--acc:linear-gradient(135deg,#ffb347 0%,#ff8a5b 100%);--acc-t:#1b2240;--ds-acc:0 8px 18px -6px rgb(232 104 60/.55);--ds-acc-h:0 11px 24px -6px rgb(232 104 60/.6);
+ --g-blue:linear-gradient(135deg,#2554be 0%,#2f63c9 55%,#3468d0 100%);--ds-btn:0 6px 14px -4px rgb(37 84 190/.45);--ds-btn-h:0 9px 20px -4px rgb(37 84 190/.5)}
+.hw{--ht:#e8f0ff}
+/* acción: coral cálido, complementario del azul */
+.hw-btn.p{background:var(--acc);color:var(--acc-t)!important;box-shadow:var(--ds-acc)}
+.hw-btn.p:hover{background:var(--acc);box-shadow:var(--ds-acc-h)}
+.hw-btn.p:active{box-shadow:0 2px 8px -2px rgb(232 104 60/.5)}
+.hw-btn.p:focus-visible{outline-color:#e8683c}
+.hw-cta .hw-btn.w{background:var(--acc);border-color:transparent;color:var(--acc-t)!important;box-shadow:var(--ds-acc)}
+.hw-cta .hw-btn.w:hover{box-shadow:var(--ds-acc-h);filter:brightness(1.04)}
+.rail .fab{background:var(--acc);color:var(--acc-t);box-shadow:var(--ds-acc)}
+.rail .fab:hover{background:var(--acc);color:var(--acc-t);filter:brightness(1.05)}
+@media(min-width:761px){.rail .fab{border:0}}
+/* azules más claros en el Home */
+.hw-como::after{background:linear-gradient(100deg,rgb(37 84 190/.93) 0%,rgb(47 99 201/.88) 45%,rgb(120 168 245/.3) 100%)}
+.hw-psi::after{background:linear-gradient(100deg,rgb(11 95 107/.94) 0%,rgb(14 116 144/.87) 48%,rgb(80 140 230/.35) 100%)}
+.hw-pac::after{background:linear-gradient(260deg,rgb(37 84 190/.94) 0%,rgb(47 99 201/.87) 48%,rgb(130 176 248/.3) 100%)}
+.hw-pho{background:#2554be}
+.hw-psi.hw-pho{background:#0b5f6b}
+.hw-pho .hw-txt>p,.hw-pho .hw-steps p,.hw-pho .hw-dl dd{color:#eef3ff}
+.hw-pho .hw-steps li>span{color:#ffd29c}
+.hw-cta{background:linear-gradient(135deg,#2554be 0%,#3b74e0 60%,#5b93ec 100%)}
+.hw-cta h2{font-size:clamp(26px,2.8vw,36px)}
+.hw-shot{background:linear-gradient(135deg,#d6e6ff 0%,#e9f2ff 50%,#f6faff 100%)}
+.hw-marca{background:linear-gradient(180deg,#fff 0%,#eaf3ff 100%)}
+@media(max-width:1000px){
+ .hw-como::after,.hw-pac::after{background:linear-gradient(180deg,rgb(37 84 190/.92) 0%,rgb(47 99 201/.9) 100%)}
+ .hw-psi::after{background:linear-gradient(180deg,rgb(11 95 107/.93) 0%,rgb(14 116 144/.9) 100%)}
+}

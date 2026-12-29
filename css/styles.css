@@ -907,3 +907,33 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .hs-rail span.on{background:var(--g-navy)}
 @media(prefers-reduced-motion:reduce){.btn.p,.hw-btn.p{transition:none}}
 .hw-psi{padding-top:var(--s6)}
+/* ===== v7b: secciones con foto de fondo y máscara azul ===== */
+.hw-pho{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0e1a3a;margin-top:0}
+.hw-pho .hw-ph.bg{position:absolute;inset:0;z-index:-2;margin:0;border-radius:0;box-shadow:none;aspect-ratio:auto;background:#172d66}
+.hw-pho .hw-ph.bg.off::after{content:none}
+.hw-pho::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hw-como::after{background:linear-gradient(100deg,rgb(18 42 102/.95) 0%,rgb(29 63 143/.88) 45%,rgb(44 92 197/.45) 100%)}
+.hw-psi::after{background:linear-gradient(100deg,rgb(14 26 58/.95) 0%,rgb(20 38 86/.88) 50%,rgb(36 71 154/.55) 100%)}
+.hw-pac::after{background:linear-gradient(260deg,rgb(14 26 58/.95) 0%,rgb(23 45 102/.88) 48%,rgb(52 104 208/.45) 100%)}
+.hw-pho .hw-in,.hw-como .hw-in,.hw-psi .hw-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s5);align-items:center}
+.hw-pac.hw-pho .hw-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.hw-psi .hw-txt{padding-top:0}
+.hw-pho h2,.hw-pho h3,.hw-pho dt{color:#fff}
+.hw-pho .hw-txt>p,.hw-pho .hw-steps p,.hw-pho .hw-dl dd{color:#d6def4}
+.hw-pho .hw-steps li,.hw-pho .hw-dl div,.hw-pho .hw-ul li{border-color:#ffffff33}
+.hw-pho .hw-steps li:last-child{border-bottom-color:#ffffff33}
+.hw-pho .hw-steps li>span{color:#a9c3ff}
+.hw-pho .hw-code{color:#fff!important}
+.hw-pho .hw-code b{background:#fff;color:#0e1a3a}
+.hw-psi .hw-jer,.hw-pac .hw-portal{position:relative;left:auto;right:auto;bottom:auto;width:min(400px,100%);margin:0;color:var(--hi)}
+.hw-psi .hw-jer{justify-self:end}
+.hw-pac .hw-portal{justify-self:start;width:min(340px,100%)}
+.hw-marca{padding-top:var(--s6)}
+@media(max-width:1000px){
+ .hw-pho .hw-in,.hw-pac.hw-pho .hw-in{grid-template-columns:minmax(0,1fr)}
+ .hw-pho::after{background:linear-gradient(180deg,rgb(14 26 58/.9) 0%,rgb(23 45 102/.86) 100%)}
+ .hw-psi .hw-jer{justify-self:start}
+ .hw-pac .hw-txt{order:-1}
+}
+@media(max-width:640px){.hw-psi .hw-jer,.hw-pac .hw-portal{margin-top:0}}
+.hw-pho .hw-ph.bg{max-width:none;width:auto;height:auto}

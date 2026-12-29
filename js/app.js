@@ -206,7 +206,7 @@ function regForm(linked){
 /* ---------- LANDING ---------- */
 const PEX=[['7579312','Un psicólogo conversa con su paciente en el consultorio'],['3958422','Una terapeuta toma notas durante la sesión'],['33359322','Una mujer escribe en su cuaderno sentada en casa']];
 function pexImg(n,w,h,cls,lazy){const [id,alt]=PEX[n];const u=x=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${x}`;
- return `<figure class="hw-ph ${cls||''}"><img src="${u(1200)}" srcset="${u(640)} 640w, ${u(1200)} 1200w, ${u(1800)} 1800w" sizes="(max-width:900px) 100vw, 50vw" width="${w}" height="${h}" alt="${alt}" ${lazy?'loading="lazy"':'fetchpriority="high"'} decoding="async" onerror="this.parentNode.classList.add('off')"></figure>`}
+ return `<figure class="hw-ph ${cls||''}"><img src="${u(1200)}" srcset="${u(640)} 640w, ${u(1200)} 1200w, ${u(1800)} 1800w" sizes="${cls==='bg'?'100vw':'(max-width:900px) 100vw, 50vw'}" width="${w}" height="${h}" alt="${alt}" ${lazy?'loading="lazy"':'fetchpriority="high"'} decoding="async" onerror="this.parentNode.classList.add('off')"></figure>`}
 function siteHead(){return `<header class="hw-top"><div class="hw-in"><a href="#inicio" class="appmark"><i>Logo</i>Nombre de la app</a>
  <nav aria-label="Secciones"><button data-goto="como">Cómo funciona</button><button data-goto="psi">La ficha</button><button data-goto="pac">El portal</button><button data-goto="marca">Tu marca</button></nav>
  <div class="acts"><a href="#login" class="hw-btn q" data-at="in">Entrar</a><a href="#login" class="hw-btn p" data-at="up" data-role="psy">Crear cuenta</a></div></div></header>`}
@@ -233,27 +233,24 @@ function vInicio(){
   <p class="hw-alt">¿Ya tienes cuenta? <a href="#login" data-at="in">Entra aquí</a></p></div>
   <div class="hw-shot">${homeShot()}</div></div></section>
 
- <section class="hw-sec hw-como" id="como"><div class="hw-in">
-  ${pexImg(0,1200,1500,'tall',1)}
-  <div><h2>Tu paciente se une con tu código y no ve a nadie más</h2>
+ <section class="hw-sec hw-como hw-pho" id="como">${pexImg(0,1800,1200,'bg',1)}<div class="hw-in">
+  <div class="hw-txt"><h2>Tu paciente se une con tu código y no ve a nadie más</h2>
   <ol class="hw-steps"><li><span>1</span><div><h3>Creas tu espacio</h3><p>Escribes tu nombre y tu profesión, subes tu logo y eliges tu color.</p></div></li>
-  <li><span>2</span><div><h3>Le pasas tu código</h3><p>Por WhatsApp, en la sesión o por correo. Cada psicólogo tiene uno propio.</p><p class="hw-code">Tu código se ve así: <b>${esc(ba.code)}</b></p></div></li>
+  <li><span>2</span><div><h3>Le pasas tu código</h3><p>Por WhatsApp, en la sesión o por correo. Cada psicólogo tiene uno propio.</p><p class="hw-code">Tu código se ve así: <b>${esc(S.brand.a.code)}</b></p></div></li>
   <li><span>3</span><div><h3>Trabaja entre sesiones</h3><p>Ve solo las tareas que le habilitas, te las envía y lo enviado queda bloqueado.</p></div></li></ol></div></div></section>
 
- <section class="hw-sec hw-psi" id="psi"><div class="hw-in">
+ <section class="hw-sec hw-psi hw-pho" id="psi">${pexImg(1,1800,1200,'bg',1)}<div class="hw-in">
   <div class="hw-txt"><h2>Una ficha ordenada por terapia, no una página eterna</h2>
   <p>Cada terapia trae sus tareas. Las prendes o apagas con un interruptor y los promedios salen solos.</p>
   <dl class="hw-dl"><div><dt>Activación Conductual</dt><dd>Monitoreo diario, identificación, jerarquía y programación de actividades</dd></div>
   <div><dt>Defusión Cognitiva</dt><dd>Registro de pensamientos y diálogo con mi mente</dd></div>
   <div><dt>Exposición</dt><dd>Jerarquía de temores con escala USA de 0 a 100 y su gráfica</dd></div>
   <div><dt>Seguimiento</dt><dd>Notas privadas, DASS-21, AAQ-II, SOGS Colombia y consentimientos con tu firma</dd></div></dl></div>
-  <div class="hw-art">${pexImg(1,1200,800,'wide',1)}
-  <div class="hw-jer" aria-hidden="true"><p class="t">Jerarquía de temores</p>${[['Hablar en una reunión',85],['Llamar a un desconocido',60],['Pedir un favor',40],['Saludar en el ascensor',20]].map(([t,v])=>`<div><span>${t}<i style="--v:${v}%"></i></span><b>${v}</b></div>`).join('')}</div></div></div></section>
+  <div class="hw-jer" aria-hidden="true"><p class="t">Jerarquía de temores</p>${[['Hablar en una reunión',85],['Llamar a un desconocido',60],['Pedir un favor',40],['Saludar en el ascensor',20]].map(([t,v])=>`<div><span>${t}<i style="--v:${v}%"></i></span><b>${v}</b></div>`).join('')}</div></div></section>
 
- <section class="hw-sec hw-pac" id="pac"><div class="hw-in">
-  <div class="hw-art">${pexImg(2,1200,1400,'tall',1)}
-  <div class="hw-portal" aria-hidden="true" style="--brand:${ba.color}"><div class="pt"><small>${esc(ba.name)}</small><b>Hola, Prueba</b><span>1 de 4 tareas enviadas</span></div>
-  ${[['Monitoreo diario','Para hoy'],['Programación de actividades','Por hacer'],['Registro de pensamientos','Enviada']].map(([t,st])=>`<p><span>${t}</span><em class="${st==='Enviada'?'ok':''}">${st}</em></p>`).join('')}</div></div>
+ <section class="hw-sec hw-pac hw-pho rev" id="pac">${pexImg(2,1800,1200,'bg',1)}<div class="hw-in">
+  <div class="hw-portal" aria-hidden="true" style="--brand:${S.brand.a.color}"><div class="pt"><small>${esc(S.brand.a.name)}</small><b>Hola, Prueba</b><span>1 de 4 tareas enviadas</span></div>
+  ${[['Monitoreo diario','Para hoy'],['Programación de actividades','Por hacer'],['Registro de pensamientos','Enviada']].map(([t,st])=>`<p><span>${t}</span><em class="${st==='Enviada'?'ok':''}">${st}</em></p>`).join('')}</div>
   <div class="hw-txt"><h2>Tu paciente ve solo lo que toca esta semana</h2>
   <p>Entra con su cuenta desde el celular. Ve sus tareas, las pruebas que le habilitaste y los documentos por firmar. Puede guardar un borrador y seguir después.</p>
   <ul class="hw-ul"><li>Cada tarea le explica qué anotar</li><li>Las pruebas le aparecen el día que elijas y vencen solas</li><li>Lee el consentimiento con calma y lo firma ahí mismo</li></ul></div></div></section>

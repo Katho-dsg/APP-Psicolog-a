@@ -11,6 +11,13 @@ Prototipo web de una plataforma para psicólogos: una página de inicio que expl
 - **Panel del psicólogo**: pacientes, ficha por terapia (Activación Conductual, Defusión Cognitiva, Exposición), notas, pruebas psicométricas (DASS-21, AAQ-II, SOGS Colombia), documentos con firma y perfil con marca.
 - **Portal del paciente**: tareas asignadas, pruebas habilitadas por fecha y documentos para firmar. Lo enviado queda bloqueado.
 
+## Diseño
+
+- Página de inicio blanca y limpia, con secciones en degradado azul.
+- Sistema en tres capas: riel de íconos a la izquierda, panel lateral azul marino con las secciones (en la ficha, las terapias con sus tareas) y el contenido claro con tarjetas redondeadas.
+- En celular, el menú es una barra inferior flotante con un botón central para registrar pacientes.
+- Las fotos de la página de inicio están pendientes.
+
 ## Cuentas de ejemplo
 
 Todas con la contraseña `demo1234`:

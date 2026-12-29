@@ -37,14 +37,14 @@ const INS={
  'AAQ-II':{n:'AAQ-II',d:'Flexibilidad y evitación experiencial',items:7,subs:['Puntaje total'],cal:true},
  'SOGS Colombia':{n:'SOGS Colombia',d:'Tamizaje de juego',items:20,subs:['Respuestas por ítem'],cal:false}
 };
-const COLORS=['#1f6f8b','#a3366b','#2f5bd3','#3b7a57','#b4541e','#5b4bb7'];
+const COLORS=['#1f4fa8','#0e7490','#2c5cc5','#3b4f8f','#2f7a6b','#a3366b'];
 
 const DEF={
- view:'inicio',me:null,psy:'a',pid:'a0',sec:'resumen',authTab:'in',regRole:'psy',regCode:'',regColor:'#2f5bd3',
+ view:'inicio',me:null,psy:'a',pid:'a0',sec:'resumen',authTab:'in',regRole:'psy',regCode:'',regColor:'#2c5cc5',
  tests:'res',docTab:'pend',week:2,menu:false,prq:null,pforms:{},
  brand:{
-  a:{name:'Dra. Laura Méndez',prof:'Psicóloga clínica',color:'#1f6f8b',code:'LM-4821'},
-  b:{name:'Andrés Rojas',prof:'Psicólogo, terapias contextuales',color:'#a3366b',code:'AR-1937'}
+  a:{name:'Dra. Laura Méndez',prof:'Psicóloga clínica',color:'#1f4fa8',code:'LM-4821'},
+  b:{name:'Andrés Rojas',prof:'Psicólogo, terapias contextuales',color:'#0e7490',code:'AR-1937'}
  },
  pats:{
   a:[
@@ -89,7 +89,7 @@ const DEF={
   {mail:'prueba@correo.com',pass:'demo1234',role:'pat',pid:'a0'}]
 };
 let S=JSON.parse(JSON.stringify(DEF));
-const H=self.claude?.hot;const LS='nombre-app-prototipo-v1';
+const H=self.claude?.hot;const LS='nombre-app-prototipo-v2';
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
 H?.snapshot(()=>S);
@@ -122,21 +122,46 @@ function modal(html){close();lastFocus=document.activeElement;const o=document.c
 function close(){if(!$('#ov'))return;$('#ov').remove();if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#ov'))close();else if(S.menu){S.menu=false;render(true)}}});
 
-const PRODUCT='#1d5f55';
+const PRODUCT='#2c5cc5';
 function setBrand(){document.documentElement.style.setProperty('--brand',(S.view==='inicio'||S.view==='login')?PRODUCT:(S.view==='portal'?S.brand[psyOf(S.pid)]:B()).color)}
 function go(v){if(location.hash==='#'+v)render();else location.hash=v}
 
 function header(){return ''}
 function rail(){
- const b=B();const unseen=myTests().filter(t=>t.st==='resp'&&!t.seen).length;
+ const unseen=myTests().filter(t=>t.st==='resp'&&!t.seen).length;
  const pend=S.docs.filter(d=>pats().some(p=>p.id===d.pid)&&d.st==='psy').length;
  const cur=S.view==='ficha'?'pacientes':S.view;
  const L=[['pacientes','Pacientes','users',0],['pruebas','Pruebas','clip',unseen],['documentos','Documentos','doc',pend],['perfil','Mi perfil y marca','brush',0]];
- return `<aside class="rail" aria-label="Menú principal"><div class="who"><div class="mark">${esc(ini(b.name))}</div><div><b>${esc(b.name)}</b><span>${esc(b.prof)}</span></div></div>
- <nav class="rnav">${L.map(([h,n,i,c])=>`<a href="#${h}" ${cur===h?'aria-current="page"':''} title="${n}">${ic(i)}<span class="lb">${n}</span>${c?`<span class="cnt" aria-label="${c} pendientes">${c}</span>`:''}</a>`).join('')}</nav>
- <div class="rcode"><p>Código para tus pacientes</p><div class="row"><b>${esc(b.code)}</b><button class="btn sq" data-share aria-label="Copiar código">${ic('copy')}</button></div></div>
- <a href="#inicio" class="out" data-logout>${ic('back')}<span class="lb">Cerrar sesión</span></a><span class="appmark"><i>Logo</i>Nombre de la app</span></aside>`;
+ const nav=L.map(([h,n,i,c])=>`<a href="#${h}" ${cur===h?'aria-current="page"':''} title="${n}" aria-label="${n}${c?', '+c+' pendientes':''}">${ic(i)}<span class="lb" aria-hidden="true">${n==='Mi perfil y marca'?'Perfil':n}</span>${c?`<span class="cnt" aria-hidden="true">${c}</span>`:''}</a>`);
+ nav.splice(2,0,`<button class="fab" type="button" data-newpat aria-label="Registrar paciente" title="Registrar paciente">${ic('plus')}</button>`);
+ return `<aside class="rail" aria-label="Menú principal"><span class="rlogo" title="Nombre de la app">Logo</span>
+ <nav class="rnav">${nav.join('')}</nav>
+ <a href="#inicio" class="out" data-logout title="Cerrar sesión" aria-label="Cerrar sesión">${ic('back')}</a></aside>`;
 }
+function panel(){
+ const b=B();let v=S.view;if(v==='ficha'&&!P(S.pid))v='pacientes';const open=S.pnl?'open':'';
+ const head=(t,extra='')=>`<div class="pn-h"><div class="pn-who"><span class="mark">${esc(ini(b.name))}</span><div><b>${esc(b.name)}</b><span>${esc(b.prof)}</span></div></div>${extra}</div>
+ <button class="pn-tg" type="button" data-pnl aria-expanded="${!!S.pnl}">${esc(t)}${ic('chev','s')}</button>`;
+ const code=`<div class="pn-card"><p>Código para tus pacientes</p><div class="row"><b>${esc(b.code)}</b><button class="btn sq" data-share aria-label="Copiar mensaje con tu código">${ic('copy')}</button></div><span>Lo escriben al crear su cuenta y quedan vinculados solo a ti.</span></div>`;
+ const it=(attr,label,on,icn,cnt,cls='')=>`<li><button ${attr} aria-current="${on}" class="${cls}">${icn||''}<span>${label}</span>${cnt?`<span class="pc">${cnt}</span>`:''}</button></li>`;
+ let body='';
+ if(v==='pacientes'){const list=pats();body=`<h4 class="pn-t">Tus pacientes <span class="pc">${list.length}</span></h4><ul class="pn-l">${list.map(p=>{const s=Object.keys(S.sent[p.id]||{}).length;return `<li><button data-open="${p.id}"><span class="av" style="${avs(p.id)}">${esc(ini(p.name))}</span><span>${esc(p.name)}</span>${s?`<span class="pc hl" aria-label="${s} por revisar">${s}</span>`:''}</button></li>`}).join('')}</ul><button class="pn-new" data-newpat>${ic('plus','s')}Registrar paciente</button>`}
+ else if(v==='ficha'){const p=P(S.pid);const as=S.as[p.id]||{};const sent=S.sent[p.id]||{};const nt=(S.notes[p.id]||[]).length;const tp=S.tlist.filter(t=>t.pid===p.id).length;const dc=S.docs.filter(d=>d.pid===p.id).length;
+  body=`<a href="#pacientes" class="pn-back">${ic('back','s')}Todos los pacientes</a><div class="pn-pat"><span class="av" style="${avs(p.id)}">${esc(ini(p.name))}</span><b>${esc(p.name)}</b></div>
+  <ul class="pn-l">${it('data-sec="resumen"','Resumen',S.sec==='resumen',ic('grid','s'))}</ul>
+  ${TH.map(g=>{const n=g.t.filter(([id])=>as[id]).length;return `<h4 class="pn-g">${ic(GIC[g.id],'s')}<span>${g.n}</span><span class="pc">${n}/${g.t.length}</span></h4><ul class="pn-tree">${g.t.map(([id,n])=>it(`data-sec="${id}"`,n,S.sec===id,`<span class="dot ${as[id]?'on':''}" aria-hidden="true"></span>`,sent[id]?'Nuevo':'',sent[id]?'new':'')).join('')}</ul>`}).join('')}
+  <h4 class="pn-g">${ic('heart','s')}<span>Seguimiento</span></h4><ul class="pn-tree">${it('data-sec="notas"','Notas y reflexiones',S.sec==='notas','',nt)}${it('data-sec="pruebasp"','Pruebas psicométricas',S.sec==='pruebasp','',tp)}${it('data-sec="docsp"','Documentos',S.sec==='docsp','',dc)}</ul>
+  <p class="pn-leg"><span><i class="dot on"></i>Asignada</span><span><i class="dot"></i>Sin asignar</span></p>`}
+ else if(v==='pruebas'){const T=myTests();body=`<h4 class="pn-t">Pruebas</h4><ul class="pn-l">${it('data-tt="res"','Respuestas',S.tests==='res',ic('check','s'),T.filter(t=>t.st==='resp'&&!t.seen).length)}${it('data-tt="env"','Enviadas',S.tests==='env',ic('send','s'),T.filter(t=>t.st!=='resp').length)}${it('data-tt="ins"','Instrumentos',S.tests==='ins',ic('clip','s'))}</ul>
+  <h4 class="pn-g"><span>Instrumentos</span></h4><ul class="pn-tree">${Object.values(INS).map(i=>`<li><button data-tt="ins" aria-current="false"><span>${i.n}</span><span class="pc">${T.filter(t=>t.ins===i.n).length}</span></button></li>`).join('')}</ul><button class="pn-new" data-send="">${ic('send','s')}Enviar prueba</button>`}
+ else if(v==='documentos'){const D=S.docs.filter(d=>pats().some(p=>p.id===d.pid));body=`<h4 class="pn-t">Documentos</h4><ul class="pn-l">${it('data-dt="pend"','Por firmar',S.docTab==='pend',ic('pen','s'),D.filter(d=>d.st==='psy').length)}${it('data-dt="pat"','En el paciente',S.docTab==='pat',ic('clock','s'),D.filter(d=>d.st==='pat').length)}${it('data-dt="closed"','Cerrados',S.docTab==='closed',ic('lock','s'),D.filter(d=>d.st==='closed').length)}</ul><button class="pn-new" data-newdoc>${ic('send','s')}Enviar documento</button>`}
+ else if(v==='perfil'){body=`<h4 class="pn-t">Así te ven tus pacientes</h4><div class="pn-prev" style="--brand:${b.color}"><div class="bt"><span class="mark">${esc(ini(b.name))}</span><div><b>${esc(b.name)}</b><span>${esc(b.prof)}</span></div></div><p>Hola, Prueba. Esto es lo que te dejaron para esta semana.</p></div><button class="pn-new" data-asp>${ic('eye','s')}Abrir el portal de ejemplo</button>`}
+ const tg={pacientes:'Tus pacientes',ficha:'Secciones de la ficha',pruebas:'Secciones de pruebas',documentos:'Listas de documentos',perfil:'Vista del paciente'}[v]||'Menú';
+ return `<aside class="pnl ${open}" aria-label="${tg}">${head(tg)}<div class="pn-b">${body}</div>${code}</aside>`;
+}
+function crumbs(){const v=S.view;const N={pacientes:'Pacientes',pruebas:'Pruebas psicométricas',documentos:'Documentos',perfil:'Mi perfil y marca'};
+ const c=v==='ficha'&&P(S.pid)?[['pacientes','Pacientes'],[null,P(S.pid)?.name||'Ficha'],[null,S.sec==='resumen'?'Resumen':(TASK[S.sec]?.n||{notas:'Notas y reflexiones',pruebasp:'Pruebas psicométricas',docsp:'Documentos'}[S.sec])]]:[[null,N[v]]];
+ return `<nav class="crumbs" aria-label="Ruta">${[[ 'pacientes','Inicio del panel'],...c].map(([h,n],i,a)=>i===a.length-1?`<span aria-current="page">${esc(n)}</span>`:h?`<a href="#${h}">${esc(n)}</a>`:`<span>${esc(n)}</span>`).join('<span class="sep" aria-hidden="true">/</span>')}</nav>`}
 /* ---------- LOGIN ---------- */
 function vLogin(){
  const b=B();const reg=S.authTab==='up';
@@ -245,11 +270,11 @@ function vFicha(){
  ${TH.map(g=>`<h4>${ic(GIC[g.id],'s')}${g.n}</h4><ul>${g.t.map(([id,n])=>item(id,n,!!as[id])).join('')}</ul>`).join('')}
  <h4>${ic('heart','s')}Seguimiento</h4><ul>${item('notas','Notas y reflexiones')}${item('pruebasp','Pruebas psicométricas')}${item('docsp','Documentos')}</ul></div>
  <div class="legend"><span><i class="dot on"></i>Asignada</span><span><i class="dot"></i>Sin asignar</span><span><i class="new" style="margin:0"></i>Por revisar</span></div></aside>`;
- return `<main class="wrap"><a href="#pacientes" class="btn q" style="margin:0 0 12px -10px">${ic('back','s')}Pacientes</a>
+ return `<main class="wrap">
  <div class="phd"><div class="who2"><span class="av l" style="${avs(p.id)}">${esc(ini(p.name))}</span><div><h1>${esc(p.name)}</h1><div class="meta"><span>${ic('user','s')}${esc(p.age)} años</span><span>${ic('cal','s')}En proceso desde ${esc(p.since)}</span><span>${ic('clock','s')}Última actividad: ${esc(p.last)}</span></div></div></div>
  <div class="row"><button class="btn" data-asp>${ic('eye')}Ver como paciente</button><button class="btn p" data-send="${p.id}">${ic('send')}Enviar prueba</button>
  <div class="menu"><button class="btn sq" data-menu aria-expanded="${S.menu}" aria-label="Más opciones">${ic('more')}</button>${S.menu?`<div class="pop"><button data-exp>Exportar ficha completa</button><button data-backup>Copia de seguridad</button><button data-arch>Archivar paciente</button><hr><button class="dz" data-del>Eliminar paciente…</button></div>`:''}</div></div></div>
- <div class="fic">${side}<section>${section(p)}</section></div></main>`;
+ <div class="fic"><section>${section(p)}</section></div></main>`;
 }
 function taskHead(p,id){
  const on=!!(S.as[p.id]||{})[id];const sent=(S.sent[p.id]||{})[id];const fn1=esc(p.name.split(' ')[0]);
@@ -443,7 +468,7 @@ function portalForm(p){
 const V={inicio:vInicio,login:vLogin,pacientes:vPacientes,ficha:vFicha,pruebas:vPruebas,documentos:vDocs,perfil:vPerfil,portal:vPortal};
 function render(keepScroll){
  let v=V[S.view]?S.view:'inicio';if(v!=='inicio'&&v!=='login'&&!S.me){v='login'}if(S.me?.role==='pat'&&v!=='portal'&&v!=='inicio'&&v!=='login')v='portal';if(S.me?.role==='pat')S.pid=S.me.pid;S.view=v;setBrand();
- const y=scrollY;$('#app').innerHTML=(v==='login'||v==='portal'||v==='inicio')?V[v]():`<div class="shell">${rail()}<div class="main">${V[v]()}</div></div>`;if(keepScroll)scrollTo(0,y);
+ const y=scrollY;$('#app').innerHTML=(v==='login'||v==='portal'||v==='inicio')?V[v]():(()=>{const body=V[v]();return `<div class="shell">${rail()}${panel()}<div class="main">${crumbs()}${body}</div></div>`})();if(keepScroll)scrollTo(0,y);
  $('#dpsy').innerHTML=Object.entries(S.brand).map(([k,b])=>`<option value="${k}" ${k===S.psy?'selected':''}>${esc(b.name)}</option>`).join('');
  $('#vpsy').setAttribute('aria-pressed',S.me?.role==='psy');$('#vpat').setAttribute('aria-pressed',S.me?.role==='pat');save();
 }
@@ -457,6 +482,8 @@ $('#vpat').addEventListener('click',()=>{S.psy='a';S.me={role:'pat',pid:'a0'};S.
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a,tr[data-open]');if(!t)return;const d=t.dataset;
  if(d.goto){document.getElementById(d.goto)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ if('pnl' in d){S.pnl=!S.pnl;render(true);return}
+ if(d.sec||d.open||d.tt||d.dt)S.pnl=false;
  if('logout' in d){S.me=null;S.prq=null;S.menu=false;S.authTab='in';S.regCode=''}
  if('reset' in d){localStorage.removeItem(LS);S=JSON.parse(JSON.stringify(DEF));t.closest('details')?.removeAttribute('open');go('inicio');toast('Datos de ejemplo restablecidos');return}
  if(d.at&&t.tagName==='A'){S.authTab=d.at;if(d.role)S.regRole=d.role;S.regCode='';if(location.hash==='#login'){e.preventDefault();render();scrollTo(0,0)}return}

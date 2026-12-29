@@ -13,7 +13,7 @@ Prototipo web de una plataforma para psicólogos: una página de inicio que expl
 
 ## Diseño
 
-- Tipografía: Instrument Sans (Google Fonts) en todo el sitio y el sistema.
+- Tipografía: Montserrat (Google Fonts) en todo el sitio y el sistema.
 - Página de inicio blanca, con un solo azul fuerte (#2c5cc5), una captura grande del sistema arriba y fotos de stock de prueba.
 - Sistema en tres capas: riel de íconos a la izquierda, panel lateral azul marino con las secciones (en la ficha, las terapias con sus tareas) y el contenido sobre fondo blanco. Siempre en modo claro, aunque el computador esté en modo oscuro.
 - En celular, el menú es una barra inferior flotante con un botón central para registrar pacientes.

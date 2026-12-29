@@ -997,3 +997,9 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 .auth .form{max-width:none;margin:0;padding:clamp(8px,2vw,24px) 0 0;justify-content:flex-start}
 @media(max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.auth .form{order:-1}}
 body{background:#fff}
+/* login: azul a todo lo alto y ancho de la mitad izquierda, contenido en el área de 1140px */
+.auth{--gut:max(clamp(16px,4vw,40px),calc((100vw - 1140px) / 2));width:100%;margin:0;padding:0;gap:0;min-height:calc(100vh - 72px);align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth .art{border-radius:0;box-shadow:none;padding:clamp(40px,5vw,72px) clamp(28px,4vw,56px) clamp(40px,5vw,72px) var(--gut);justify-content:center}
+.auth .form{padding:clamp(40px,5vw,72px) var(--gut) clamp(40px,5vw,72px) clamp(28px,4vw,56px);justify-content:center}
+.auth .form>*{max-width:500px}
+@media(max-width:900px){.auth{grid-template-columns:minmax(0,1fr);min-height:0}.auth .art,.auth .form{padding-left:var(--gut);padding-right:var(--gut)}}
